@@ -12,10 +12,7 @@ class ConfigLoader:
         made by: Abdalghani Abtah
         update by: Mohammad Abu Aresh
         """
-        if len(sys.argv) > 1:
-            self.fileName: str = sys.argv[1]
-        else:
-            self.fileName: str = ""
+        self.fileName: str = sys.argv[1] if len(sys.argv) > 1 else ""
         self.default_config: dict[str, Any] = {
             "highscore_filename": "highscores.json",
             "lives": 3,
@@ -27,7 +24,6 @@ class ConfigLoader:
             "level_max_time": 90,
             "max_levels": 10
         }
-        self.data: dict[str, Any] = {}
 
     @property
     def load_config(self) -> dict[str, Any]:

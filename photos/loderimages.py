@@ -1,5 +1,5 @@
 import pygame
-from typing import cast
+from typing import Any, cast
 import os
 import sys
 
@@ -27,7 +27,7 @@ def _patched_load(path, *args, **kwargs):
     return _original_load(_resolve_path(path), *args, **kwargs)
 
 
-pygame.image.load = _patched_load
+pygame.image.load = cast(Any, _patched_load)
 
 
 WALK_FRAME_NAMES = (

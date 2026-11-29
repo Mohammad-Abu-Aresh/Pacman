@@ -303,6 +303,7 @@ class Screens:
         Return a callback that draws the prepared result screen.
         made by: Abdalghani Abtah
         """
+        font_prompt = pygame.font.Font(None, 32)
         self.user_text = ""
         background = (
             Images.victory_screen if winner
@@ -335,7 +336,7 @@ class Screens:
             box_width,
             box_height
         )
-        font_prompt = pygame.font.Font(None, 32)
+
         def draw_screen() -> None:
             """
             Render the result title, final score, prompt, and name-entry
