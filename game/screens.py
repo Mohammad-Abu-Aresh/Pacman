@@ -335,7 +335,7 @@ class Screens:
             box_width,
             box_height
         )
-
+        font_prompt = pygame.font.Font(None, 32)
         def draw_screen() -> None:
             """
             Render the result title, final score, prompt, and name-entry
