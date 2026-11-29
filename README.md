@@ -1,4 +1,3 @@
-
 *This activity has been created as part of the 42 curriculum by mabu-are, aabtah.*
 
 # Pac-Man — A-Maze-ing Integration (Minecraft Style)
@@ -299,6 +298,10 @@ Project planning, task organization, risk analysis, testing, and progress record
 [Project Management Documentation](./project_management/README.md)
 
 The directory contains the project overview, timeline, team organization, risk analysis, test plan, progress report, and technical decisions.
+
+## Project Linke
+
+[click](https://abdalghaniabtah.itch.io/pac-craft\)
 
 ## Resources
 
