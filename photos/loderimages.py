@@ -1,10 +1,18 @@
 import pygame
-from typing import Any, cast
+from typing import Any, BinaryIO, Union, cast
 import os
 import sys
 
+_PathInput = Union[str, os.PathLike[str], BinaryIO]
 
-def _resolve_path(path):
+
+def _resolve_path(path: str) -> _PathInput:
+    """
+    Return the absolute path to a resource file.
+    If the file is bundled into a PyInstaller executable, use the
+    temporary folder that PyInstaller creates for the executable.
+    made by: Abd Alghani Abtah
+    """
     if isinstance(path, str) and not os.path.isabs(path):
         candidates = [
             os.path.join(os.getcwd(), path),
@@ -23,7 +31,12 @@ def _resolve_path(path):
 _original_load = pygame.image.load
 
 
-def _patched_load(path, *args, **kwargs):
+def _patched_load(path: str, *args: Any, **kwargs: Any) -> pygame.Surface:
+    """
+    Load an image from the given path, resolving relative paths to
+    the current working directory or the PyInstaller temporary folder.
+    made by: Abd Alghani Abtah
+    """
     return _original_load(_resolve_path(path), *args, **kwargs)
 
 
