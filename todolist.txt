@@ -1,4 +1,0 @@
-cleaninig
-build
-monstar photo
-makefile

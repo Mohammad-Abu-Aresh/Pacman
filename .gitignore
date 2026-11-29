@@ -5,6 +5,5 @@ test*
 */*.pyc
 __pycache__/
 .*.swp
-poetry.lock
 highscores.json
 build/*
